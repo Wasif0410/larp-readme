@@ -1,6 +1,6 @@
-# README structure
+# README building blocks
 
-The order below works for almost any project. Drop sections that don't apply; never pad. A reader should know what the project is from the first screen alone.
+These are the pieces a README is built from. **Which ones you use, and in what order, comes from the project type**: see [project-types.md](project-types.md). The order below is the default for an app with a UI; the extra blocks at the end serve CLIs, libraries, services and research projects. Drop what doesn't apply; never pad. A reader should know what the project is from the first screen alone.
 
 ## 1. Header (centred)
 
@@ -27,6 +27,10 @@ The order below works for almost any project. Drop sections that don't apply; ne
 ```
 
 - **Logo**: 380 to 560 px wide. Always give the dark-mode `<source>`.
+- **Or a full-width banner** (common for CLIs, agents and lists): one image with its own background, so it reads in both themes. Put the project name in an `<h1>` under it only if the banner doesn't already show it.
+  ```html
+  <p align="center"><img alt="Project name: what it does" src="docs/assets/banner.svg" width="100%"></p>
+  ```
 - **Tagline**: one line, what the reader gets. `<h3>` keeps it calm; use `<h1>` only for a very short line.
 - **Badges**: 3 to 5. See [badges.md](badges.md).
 - **Quick links**: 3 to 5, pointing at real headings (the checker verifies the anchors).
@@ -78,6 +82,56 @@ A short bullet list of the deeper docs (guides, design notes, API reference), on
 - **Contributing**: one or two sentences plus links to `CONTRIBUTING.md` and the Code of Conduct, if they exist.
 - **Credits**: name the people whose work this builds on and link their profiles (not only their sites). Collaborators too.
 - **License**: `[MIT](LICENSE)`, or whatever the repo's license file actually says.
+
+## More blocks
+
+Use these where the project type calls for them.
+
+**Feature table** (CLIs, agents, products): a bold name and one line each. Scans faster than bullets.
+
+```html
+<table>
+<tr><td><b>Works offline</b></td><td>Everything runs on your machine; nothing is uploaded.</td></tr>
+<tr><td><b>One config file</b></td><td>Every option lives in <code>config.toml</code>, with comments.</td></tr>
+</table>
+```
+
+**Command cheat-sheet** (CLIs): every everyday command in one block, each with a short comment.
+
+```text
+mytool init        # set up a new project in this folder
+mytool run         # start it
+mytool doctor      # check your setup and explain what's wrong
+```
+
+**Quick reference table** (tools with many actions): action → command or flag.
+
+| Action | Command |
+|---|---|
+| Start fresh | `mytool reset` |
+| Change the model | `mytool config set model …` |
+
+**Smallest example, then a bigger one** (libraries): the shortest code that does something real, then one realistic example, and say what it prints or produces.
+
+**Configuration table** (services, tools): name, what it does, default. Never real values.
+
+| Variable | What it does | Default |
+|---|---|---|
+| `PORT` | Port the server listens on | `8080` |
+| `DATABASE_URL` | Where data is stored | (required) |
+
+**Endpoint table** (APIs): method, path, what it does. Follow it with one real `curl` request and the response it returns.
+
+| Method | Path | What it does |
+|---|---|---|
+| `GET` | `/items` | List items |
+| `POST` | `/items` | Create an item |
+
+**Results table** (research, benchmarks): real numbers, the method, the versions, and where they come from. Never a number you didn't measure or can't cite.
+
+**Citation block** (research, tools used in papers): a fenced `bibtex` block with the real reference.
+
+**Project structure** (templates, demos): a short annotated tree of the files a reader will touch first.
 
 ## Useful GitHub features
 

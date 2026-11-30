@@ -21,7 +21,7 @@
   <a href="#the-scripts">The scripts</a>
 </p>
 
-**/larp-readme** is a skill for Claude Code that turns your repository's README into a polished front page: a logo, a one-line tagline, honest badges, real screenshots and short plain-English sections. Then it checks every image, link and claim before you ship it.
+**/larp-readme** is a skill for Claude Code that turns your repository's README into a polished front page shaped to your project: a logo, a one-line tagline, honest badges, a real picture and short plain-English sections, in the layout that suits what you built. Then it checks every image, link and claim before you ship it.
 
 ## Before and after
 
@@ -53,19 +53,23 @@ or ask in plain words: *"make this README look good"*. Other coding agents can f
 ## What it does
 
 1. **Reads the whole project**, not only the old README, to find what it is, who it's for and how to run it.
-2. **Makes the assets**: a logo banner with light and dark versions, and real screenshots of the running project.
-3. **Writes the README** in a proven order: logo, tagline, badges, quick links, hero image, install, what you get, try it, credits, license.
-4. **Checks it**: every image and link exists, every `#anchor` has a heading, every image has alt text, no hype words, and GitHub renders it as expected.
+2. **Picks the shape** from what you built: an app leads with screenshots, a CLI with install lines and a command cheat-sheet, a library with working code, a service with a diagram and config tables, research with results and a citation.
+3. **Makes the assets**: always a logo (light and dark, or a full-width banner) and a real picture, even for projects without a UI.
+4. **Writes the README** from that shape, in plain words, with honest badges.
+5. **Checks it**: every image and link exists, every `#anchor` has a heading, every image has alt text, no hype words, and GitHub renders it as expected.
 
-The rules it follows are in [`reference/`](reference): [structure](reference/structure.md), [writing](reference/writing.md), [badges](reference/badges.md) and [assets](reference/assets.md).
+The rules it follows are in [`reference/`](reference): [project types](reference/project-types.md), [building blocks](reference/structure.md), [writing](reference/writing.md), [badges](reference/badges.md) and [assets](reference/assets.md).
 
 ## The scripts
 
 Plain Node (18 or newer), no dependencies. Use them with or without the skill.
 
 ```sh
-# A logo banner: docs/assets/logo-light.svg and logo-dark.svg
+# A logo: docs/assets/logo-light.svg and logo-dark.svg
 node scripts/make-logo.mjs --name "my-project" --tag beta
+
+# Or a full-width banner with its own background: docs/assets/banner.svg
+node scripts/make-logo.mjs --name "my-project" --style banner --tagline "What it does, in one line"
 
 # Check a README; add --online for badges, --render owner/repo for GitHub's own renderer
 node scripts/check-readme.mjs README.md --online --render you/your-repo
