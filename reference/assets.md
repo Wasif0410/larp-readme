@@ -1,8 +1,8 @@
 # Logo and screenshots
 
-## Logo banner
+## Logo
 
-If the project already has a logo, use it. Otherwise generate one:
+Every README gets a logo and at least one picture: they are what make it look finished. If the project already has a logo, use it. Otherwise draw a small custom mark that says what the project is, or generate one:
 
 ```sh
 node <skill>/scripts/make-logo.mjs --name "my-project" --tag beta --out docs/assets
@@ -15,7 +15,9 @@ node <skill>/scripts/make-logo.mjs --name "my-project" --tag beta --out docs/ass
 | `--colors` | `#fee6cc,#bcd3ef,#c3e1b2` | The block's top, left and right faces (pastel works best). |
 | `--accent` | `#d0743a` | The colour of a leading slash. |
 | `--font` | `serif` | `serif` or `mono` for the wordmark. |
-| `--out` | `docs/assets` | Where `logo-light.svg` and `logo-dark.svg` go. |
+| `--out` | `docs/assets` | Where the files go. |
+| `--style` | logo | `banner` writes one full-width `banner.svg` (1280×320) with its own background instead of the two logo variants. |
+| `--tagline` | none | With `--style banner`: one line under the name. |
 
 On Windows Git Bash, a name starting with `/` is rewritten into a file path before Node sees it. Prefix the command with `MSYS_NO_PATHCONV=1` (or run it from PowerShell).
 

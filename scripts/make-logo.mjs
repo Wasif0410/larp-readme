@@ -3,7 +3,7 @@
  * Writes a README logo banner in two variants: logo-light.svg and logo-dark.svg.
  * A simple isometric block next to the project's name, with an optional tag pill.
  *
- *   node make-logo.mjs --name "my-project" [--tag beta] [--out docs/assets]
+ *   node make-logo.mjs --name "my-project" [--tag beta] [--out docs/assets] [--style banner --tagline "…"]
  *                      [--colors "#fee6cc,#bcd3ef,#c3e1b2"] [--accent "#d0743a"] [--font serif|mono]
  *
  * Text widths are pinned with textLength: GitHub shows SVGs as images, so web fonts never
@@ -16,7 +16,7 @@ const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]?.startsWith("--") ? "true" : all[i + 1]]] : acc), []),
 );
 if (!args.name || args.name === "true") {
-  console.error('Usage: node make-logo.mjs --name "Project" [--tag demo] [--out docs/assets] [--colors top,left,right] [--accent #hex] [--font serif|mono]');
+  console.error('Usage: node make-logo.mjs --name "Project" [--tag demo] [--out docs/assets] [--colors top,left,right] [--accent #hex] [--font serif|mono] [--style banner --tagline "…"]');
   process.exit(1);
 }
 
@@ -73,7 +73,38 @@ function svg(dark) {
 `;
 }
 
+/**
+ * --style banner: one full-width banner (1280×320) with its own light background, so the
+ * same file reads well in light and dark mode. Optional --tagline under the name.
+ */
+function banner() {
+  const W = 1280, H = 320, SANS = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
+  const nameSize = mono ? 96 : 116;
+  const nameX = slash ? 420 : 380;
+  const nameW = Math.min(Math.round(word.length * nameSize * PER_CHAR), W - nameX - 80);
+  const tagline = args.tagline && args.tagline !== "true" ? args.tagline : "";
+  const tagW = Math.min(Math.round(tagline.length * 34 * 0.5), W - 380 - 80);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
+  <title id="t">${esc(args.name)}${tagline ? `: ${esc(tagline)}` : ""}</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf6ef"/><stop offset="1" stop-color="#efe6d8"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="28" fill="url(#bg)" stroke="${INK}" stroke-width="3"/>
+  <g transform="translate(100 64)">${block("").replace('translate(0 4) scale(3.75)', 'scale(6)')}
+  </g>${slash ? `
+  <text x="380" y="${tagline ? 178 : 200}" font-family="${MONO}" font-size="92" fill="${accent}">/</text>` : ""}
+  <text x="${nameX}" y="${tagline ? 178 : 200}" font-family="${FONT}" font-size="${nameSize}"${mono ? ' font-weight="800"' : ""} fill="${INK}" letter-spacing="-2" textLength="${nameW}" lengthAdjust="spacingAndGlyphs">${esc(word)}</text>${tagline ? `
+  <text x="384" y="244" font-family="${SANS}" font-size="34" fill="#5f574d" textLength="${tagW}" lengthAdjust="spacingAndGlyphs">${esc(tagline)}</text>` : ""}
+</svg>
+`;
+}
+
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "logo-light.svg"), svg(false));
-writeFileSync(join(out, "logo-dark.svg"), svg(true));
-console.log(`Wrote ${join(out, "logo-light.svg")} and ${join(out, "logo-dark.svg")} (${width}×128). Check both on white and on #0d1117.`);
+if (args.style === "banner") {
+  writeFileSync(join(out, "banner.svg"), banner());
+  console.log(`Wrote ${join(out, "banner.svg")} (1280×320, its own background: one file for light and dark). Use it at width="100%".`);
+} else {
+  writeFileSync(join(out, "logo-light.svg"), svg(false));
+  writeFileSync(join(out, "logo-dark.svg"), svg(true));
+  console.log(`Wrote ${join(out, "logo-light.svg")} and ${join(out, "logo-dark.svg")} (${width}×128). Check both on white and on #0d1117.`);
+}

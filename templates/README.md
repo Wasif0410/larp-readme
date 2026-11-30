@@ -1,6 +1,9 @@
 <!--
-  larp-readme template. Replace every {{PLACEHOLDER}}, delete sections that don't apply,
-  and delete this comment. Then run: node <skill>/scripts/check-readme.mjs README.md
+  larp-readme skeleton: the default for an app with a UI. For other project types, reorder or
+  swap sections using reference/project-types.md (a CLI gets a feature table and a command
+  cheat-sheet, a library leads with code, a service gets config and endpoint tables).
+  Keep the logo and at least one real picture. Replace every {{PLACEHOLDER}}, delete what doesn't
+  apply, delete this comment, then run: node <skill>/scripts/check-readme.mjs README.md
 -->
 
 <p align="center">

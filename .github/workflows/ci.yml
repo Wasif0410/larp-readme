@@ -28,3 +28,8 @@ jobs:
           test -s "$RUNNER_TEMP/logo/logo-light.svg" && test -s "$RUNNER_TEMP/logo/logo-dark.svg"
           grep -q 'textLength' "$RUNNER_TEMP/logo/logo-light.svg"
           ! grep -q 'undefined' "$RUNNER_TEMP/logo/logo-light.svg"
+      - name: The banner style writes one self-contained file
+        run: |
+          node scripts/make-logo.mjs --name "test-project" --style banner --tagline "One line about it" --out "$RUNNER_TEMP/banner"
+          test -s "$RUNNER_TEMP/banner/banner.svg"
+          ! grep -q 'undefined' "$RUNNER_TEMP/banner/banner.svg"

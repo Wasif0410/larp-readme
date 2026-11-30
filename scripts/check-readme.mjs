@@ -29,7 +29,8 @@ const lineOf = (index) => raw.slice(0, index).split("\n").length;
 
 // Blank out code with same-length spaces (keeping line numbers), so examples aren't checked as real links.
 const blank = (m) => m.replace(/[^\n]/g, " ");
-const text = raw.replace(/^(```|~~~)[\s\S]*?^\1/gm, blank);
+// Fences may be indented (inside a list item), so allow leading spaces on both fence lines.
+const text = raw.replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1/gm, blank);
 // Inline code is an example too. `body` drops it for link, image and wording checks;
 // headings keep using `text`, so a heading like "## The `cli` tool" still gets the right anchor.
 const body = text.replace(/`[^`\n]*`/g, blank);
