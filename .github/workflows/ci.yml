@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the README and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scripts parse
+        run: node --check scripts/make-logo.mjs && node --check scripts/check-readme.mjs
+      - name: This README passes its own checker
+        run: node scripts/check-readme.mjs README.md
+      - name: The logo script writes both variants
+        run: |
+          node scripts/make-logo.mjs --name "/test-project" --tag beta --out "$RUNNER_TEMP/logo"
+          test -s "$RUNNER_TEMP/logo/logo-light.svg" && test -s "$RUNNER_TEMP/logo/logo-dark.svg"
+          grep -q 'textLength' "$RUNNER_TEMP/logo/logo-light.svg"
+          ! grep -q 'undefined' "$RUNNER_TEMP/logo/logo-light.svg"

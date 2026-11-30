@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="140" viewBox="0 0 560 140" role="img" aria-labelledby="t">
+  <title id="t">larp-readme</title>
+  <!-- the mark: a README page with a header, three badges and a screenshot -->
+  <g transform="translate(8 8)">
+    <path d="M10 4h64l22 22v94a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" transform="translate(5 6)" fill="#000000" opacity="0.6"/>
+    <path d="M10 4h64l22 22v94a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#fdfbf7" stroke="#f4ebe0" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M74 4v14a8 8 0 0 0 8 8h14" fill="#ece5da" stroke="#f4ebe0" stroke-width="3.2" stroke-linejoin="round"/>
+    <rect x="16" y="22" width="44" height="12" rx="4" fill="#fee6cc" stroke="#211e1b" stroke-width="2"/>
+    <rect x="16" y="44" width="20" height="9" rx="4.5" fill="#c3e1b2" stroke="#211e1b" stroke-width="1.8"/>
+    <rect x="40" y="44" width="20" height="9" rx="4.5" fill="#d9cbef" stroke="#211e1b" stroke-width="1.8"/>
+    <rect x="64" y="44" width="20" height="9" rx="4.5" fill="#f9d6db" stroke="#211e1b" stroke-width="1.8"/>
+    <rect x="16" y="62" width="68" height="40" rx="5" fill="#bcd3ef" stroke="#211e1b" stroke-width="2"/>
+    <path d="M20 96l16-16 11 10 10-8 23 14" fill="none" stroke="#211e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="70" cy="74" r="5" fill="#fdfbf7" stroke="#211e1b" stroke-width="1.8"/>
+    <rect x="16" y="110" width="52" height="5" rx="2.5" fill="#d8d0c4"/>
+  </g>
+  <!-- the wordmark: a two-tone badge -->
+  <g transform="translate(136 34)">
+    <rect x="0" y="0" width="408" height="72" rx="16" fill="#000000" transform="translate(5 6)" opacity="0.6"/>
+    <path d="M16 0h156v72H16A16 16 0 0 1 0 56V16A16 16 0 0 1 16 0z" fill="#211e1b"/>
+    <path d="M172 0h220a16 16 0 0 1 16 16v40a16 16 0 0 1-16 16H172z" fill="#cfe3b2"/>
+    <rect x="0" y="0" width="408" height="72" rx="16" fill="none" stroke="#f4ebe0" stroke-width="3.2"/>
+    <text x="28" y="49" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="800" font-size="40" fill="#f4ebe0" textLength="118" lengthAdjust="spacingAndGlyphs">larp</text>
+    <text x="196" y="49" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="800" font-size="40" fill="#211e1b" textLength="178" lengthAdjust="spacingAndGlyphs">readme</text>
+  </g>
+</svg>
